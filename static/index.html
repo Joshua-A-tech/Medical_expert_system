@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Expert System - AI Medical Diagnosis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Clinical Expert System</h1>
+            <p class="subtitle">AI-Powered Medical Diagnosis Assistant</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('diagnosis')">🔍 Diagnosis</button>
+            <button class="tab-btn" onclick="switchTab('patients')">👥 Patients</button>
+            <button class="tab-btn" onclick="switchTab('statistics')">📊 Statistics</button>
+            <button class="tab-btn" onclick="switchTab('register')">📝 Register Patient</button>
+        </div>
+
+        <!-- Diagnosis Tab -->
+        <div id="diagnosis-tab" class="tab-content active">
+            <div class="form-group">
+                <label>Patient ID (Optional):</label>
+                <input type="number" id="patient-id" placeholder="Enter patient ID">
+            </div>
+
+            <div class="form-group">
+                <label>Symptoms (select from list):</label>
+                <div class="symptoms-grid" id="symptoms-grid">
+                    <div class="loading">Loading symptoms...</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Or type symptoms manually:</label>
+                <textarea id="symptoms-text" rows="3" placeholder="e.g., fever, cough, headache"></textarea>
+            </div>
+
+            <button class="btn btn-primary" onclick="performDiagnosis()">🔬 Perform Diagnosis</button>
+
+            <div id="diagnosis-result" class="result-card" style="display: none;"></div>
+        </div>
+
+        <!-- Patients Tab -->
+        <div id="patients-tab" class="tab-content">
+            <button class="btn btn-secondary" onclick="loadPatients()">🔄 Refresh Patient List</button>
+            <div id="patients-list" class="patients-list">
+                <div class="loading">Loading patients...</div>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="statistics-tab" class="tab-content">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Patients</h3>
+                    <p id="total-patients">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Consultations</h3>
+                    <p id="total-consultations">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>System Status</h3>
+                    <p id="system-status">-</p>
+                </div>
+            </div>
+            <h3>Most Common Diagnoses</h3>
+            <div id="common-diagnoses" class="diagnoses-list">
+                <div class="loading">Loading statistics...</div>
+            </div>
+        </div>
+
+        <!-- Register Patient Tab -->
+        <div id="register-tab" class="tab-content">
+            <div class="form-group">
+                <label>Patient ID:</label>
+                <input type="number" id="reg-patient-id" placeholder="Unique ID">
+            </div>
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" id="patient-name" placeholder="Full name">
+            </div>
+            <div class="form-group">
+                <label>Age:</label>
+                <input type="number" id="patient-age" placeholder="Age">
+            </div>
+            <div class="form-group">
+                <label>Medical History:</label>
+                <textarea id="patient-history" rows="3" placeholder="Previous conditions, allergies, etc."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="registerPatient()">📋 Register Patient</button>
+            <div id="register-result"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>⚠️ DISCLAIMER: This is a demonstration system. Always consult a real doctor for medical advice.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
